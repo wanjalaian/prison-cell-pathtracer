@@ -1,0 +1,19 @@
+<!DOCTYPE html><title>export</title><pre id="o">working</pre><script type="module">
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { loadPolyHavenAssets } from '/src/polyhaven.js';
+import { buildPrisonCellScene } from '/src/prisonScene.js';
+const o=document.getElementById('o');
+try{
+ const {scene,fogBox,lights}=buildPrisonCellScene(await loadPolyHavenAssets());
+ scene.remove(fogBox); scene.background=null; scene.environment=null;
+ for(const l of [lights.sunLight,lights.sunLight.target,lights.bulbLight,lights.hemiLight]) l.removeFromParent();
+ lights.bulbMesh.name='BULB';
+ scene.traverse(m=>{ if(m.isMesh) for(const t of Object.values(m.material)) if(t?.isTexture) t.userData.mimeType='image/jpeg'; });
+ scene.updateMatrixWorld(true);
+ const bulb=lights.bulbMesh.getWorldPosition(new THREE.Vector3()).toArray();
+ const buf=await new GLTFExporter().parseAsync(scene,{binary:true});
+ const r=await fetch('http://127.0.0.1:5188/cell.glb',{method:'POST',body:buf});
+ o.textContent=JSON.stringify({ok:r.ok,mb:buf.byteLength/1e6,bulb});
+}catch(e){o.textContent='ERR '+e.stack}
+</script>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cellblock 4B — Three.js GPU Path Tracer</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="viewport" aria-label="Interactive 3D path-traced prison cell viewport">
+      <div id="loading-overlay" role="status" aria-live="polite">
+        <div class="loading-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="loading-text">Initializing WebGPU Path Tracer…</p>
+        </div>
+      </div>
+    </main>
+
+    <aside class="hud-top-left" aria-label="Scene overview and camera presets">
+      <header class="title-block">
+        <h1>Cellblock 4B</h1>
+        <p class="subtitle">WebGL2 GPU Path-Traced Prison Cell · CC0 Poly Haven + Procedural</p>
+      </header>
+
+      <div class="stats-bar" aria-live="polite">
+        <span class="badge" id="engine-badge">WebGL2 GPU Path Tracer</span>
+        <span class="stat" id="sample-stat">Samples: 0</span>
+        <span class="stat" id="sps-stat">0.0 sps</span>
+      </div>
+
+      <nav class="camera-presets" aria-label="Camera angles">
+        <button type="button" class="preset-btn is-active" data-preset="doorway">Cell Doorway</button>
+        <button type="button" class="preset-btn" data-preset="plumbing">Sink &amp; Toilet</button>
+        <button type="button" class="preset-btn" data-preset="bunk">Bunk &amp; Window</button>
+        <button type="button" class="preset-btn" data-preset="desk">Desk &amp; Bars</button>
+      </nav>
+    </aside>
+
+    <aside class="hud-top-right" aria-label="Render controls and reference">
+      <div class="quick-actions">
+        <button type="button" id="btn-reference">Reference</button>
+        <button type="button" id="btn-pause">Pause</button>
+        <button type="button" id="btn-snapshot">Snapshot</button>
+      </div>
+
+      <details class="controls-panel">
+        <summary>Path Tracer &amp; Lighting</summary>
+        <div class="controls-body">
+          <label class="toggle-row" for="toggle-pathtracer">
+            <span>GPU Path Tracing</span>
+            <input type="checkbox" id="toggle-pathtracer" checked />
+          </label>
+
+          <label class="toggle-row" for="toggle-fog">
+            <span>Dust God Rays (Volume)</span>
+            <input type="checkbox" id="toggle-fog" />
+          </label>
+
+          <label class="slider-row" for="slider-bounces">
+            <span>Max Bounces <output id="val-bounces">4</output></span>
+            <input type="range" id="slider-bounces" min="2" max="10" step="1" value="4" />
+          </label>
+
+          <label class="slider-row" for="slider-scale">
+            <span>Render Scale <output id="val-scale">0.75</output></span>
+            <input type="range" id="slider-scale" min="0.4" max="1.0" step="0.05" value="0.75" />
+          </label>
+
+          <label class="slider-row" for="slider-sun-angle">
+            <span>Sun Azimuth <output id="val-sun-angle">-28°</output></span>
+            <input type="range" id="slider-sun-angle" min="-65" max="45" step="1" value="-28" />
+          </label>
+
+          <label class="slider-row" for="slider-sun-power">
+            <span>Window Sunlight <output id="val-sun-power">14.0</output></span>
+            <input type="range" id="slider-sun-power" min="0" max="24" step="0.5" value="14.0" />
+          </label>
+
+          <label class="slider-row" for="slider-bulb">
+            <span>Cage Bulb Glow <output id="val-bulb">9.5</output></span>
+            <input type="range" id="slider-bulb" min="0" max="24" step="0.5" value="9.5" />
+          </label>
+
+          <label class="slider-row" for="slider-exposure">
+            <span>Exposure <output id="val-exposure">1.08</output></span>
+            <input type="range" id="slider-exposure" min="0.5" max="2.2" step="0.05" value="1.08" />
+          </label>
+
+          <p class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</p>
+        </div>
+      </details>
+    </aside>
+
+    <dialog id="reference-dialog" closedby="any" aria-labelledby="ref-title">
+      <form method="dialog" class="dialog-header">
+        <h2 id="ref-title">Nano Banana Reference Concept</h2>
+        <button type="submit" class="close-btn" aria-label="Close reference dialog">Close</button>
+      </form>
+      <figure class="ref-figure">
+        <img
+          src="/reference.jpg"
+          alt="Photorealistic reference image of a weathered concrete prison cell with bunk bed, sink, porcelain toilet, steel desk, and high barred window"
+          width="1376"
+          height="768"
+          loading="lazy"
+        />
+        <figcaption>
+          Generated with Nano Banana as architectural &amp; lighting reference. Assets enhanced with CC0 scans from Poly Haven.
+        </figcaption>
+      </figure>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
